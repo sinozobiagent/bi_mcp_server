@@ -1,0 +1,33 @@
+{
+  "audience": "public",
+  "expectedToolCount": 48,
+  "files": {
+    ".agents/skills/bi-ad-analysis/SKILL.md": "9514338f33483651dbccd09e5783a3fa2149d8c824ee87d4e523ff432caeb89a",
+    ".agents/skills/bi-ad-analysis/references/ad-performance-analysis.md": "316be907b0d330dbc3c6847ae09959acfbe4f1da3f87c1d07ba64cd1a863af90",
+    ".agents/skills/bi-error-diagnostics/SKILL.md": "9436ba307b4fd04c3a134f0bd0523969b8b22b0c3e4664c452bfb66a766a5f4c",
+    ".agents/skills/bi-query/SKILL.md": "d74eca38006a182348e612fca3b19eabbbed8289caf3ed421e3e4e74eb22feef",
+    ".agents/skills/bi-query/references/business-dimensions.md": "34bb1e76146e6cfd56a741a94b57f5afc4fac7d81f9d08e22d26840ca88ba881",
+    ".agents/skills/bi-query/references/cohort-metrics.md": "4aaa642588dc7c48b01fcd5eb051a85e2fff548dd14727348b82d33ef96084ed",
+    ".agents/skills/bi-query/references/interfaces.md": "b236d5c41a30f1ad9d3942593e3aebc91c9bdc4f9d7eb3fc063912cc7083a5d3",
+    ".agents/skills/bi-query/references/project-dimensions.md": "afe13f7a9cdacded9944c7ba71320540885c4e9040e816a27dd4d61bc028149c",
+    ".agents/skills/bi-query/references/report-authorization.md": "c6ea99f4e09a8bc9d14b9d2ff63dbf0d011fa5e74be32e9f5bd3b01afac18396",
+    ".agents/skills/bi-report-templates/SKILL.md": "a331be2730f8d72c096c342e2055a9ee5fc65506672abe01ff3671e7742c4e90",
+    ".agents/skills/bi-report-templates/references/report-templates.md": "e1f6722de4886139151b0f29aa4e6798ae2cdec1ca33f96660d92f4bd17d1037",
+    "README.md": "f56af2dea4570e3b603561133fc2b783b9beb547ca7c1fcd59063499d28ecbf0",
+    "docs/claude.mcp.json.example": "76b668e5564bf587f62bbc4cbc196b27d596b6eba3f1c7eb9f60c80c38fee98e",
+    "docs/client-compatibility.md": "bcb5e06ea40e57d5622503052cc87bfd8de514f856f9aa2a1af66d8c0faaba57",
+    "docs/codex.toml.example": "a15ccf7b9e5b1e8ddd6dda22064f3e498c44f7bb9ac10dab84048b97df2da1b2",
+    "docs/deepseek-harness.yaml.example": "8b5b11bb8d112319fc35cb8f2f1c64821874f52a030ce9cb0680885addaadad4",
+    "docs/skill-composition.md": "086dff20488611d1c258c3b4a20e6134bf5feb704324ea3ce15806e45165128b",
+    "docs/workbuddy.mcp.json.example": "f69b8236d0e44c95c19c7f9ad1b01bc42e672f467e0d9223a8810248fcbd302d",
+    "resources/skill-registry.json": "0012943a8f2e2aac5d96ed01d18189ef22111bc0031d75b68d58a52c01419968"
+  },
+  "policyVersion": "public-client-v1",
+  "serverVersion": "1.7.1",
+  "sourceCommit": "7ce1e4c766d26e0ab442b7267714c22ce2c3449b",
+  "supportFiles": {
+    ".github/workflows/release.yaml": "1521252d866689cbcce6ac2ae7d243d222921f8a8699cd934895ebd6c29ed18e",
+    "release-notes.md": "719422fcdfacbbdefefda618875f880404535822eaf4a745cc9f992356c01509",
+    "scripts/client_release.py": "af65e78d514ba7d4fe8724bb224343831ce44585cd173bf70600057d7d271ee0"
+  }
+}
