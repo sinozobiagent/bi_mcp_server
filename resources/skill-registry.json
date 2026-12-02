@@ -11,7 +11,9 @@
         "references/cohort-metrics.md",
         "references/interfaces.md",
         "references/project-dimensions.md",
-        "references/report-authorization.md"
+        "references/report-authorization.md",
+        "references/metric-semantics.md",
+        "references/analysis-pagination.md"
       ]
     },
     {
@@ -31,7 +33,8 @@
       ],
       "files": [
         "SKILL.md",
-        "references/ad-performance-analysis.md"
+        "references/ad-performance-analysis.md",
+        "references/open-source-notices.md"
       ]
     },
     {
@@ -41,6 +44,28 @@
       ],
       "files": [
         "SKILL.md"
+      ]
+    },
+    {
+      "name": "bi-product-analysis",
+      "dependencies": [
+        "bi-query"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/product-analysis.md",
+        "references/open-source-notices.md"
+      ]
+    },
+    {
+      "name": "bi-media-buyer-analysis",
+      "dependencies": [
+        "bi-ad-analysis"
+      ],
+      "files": [
+        "SKILL.md",
+        "references/media-buyer-analysis.md",
+        "references/open-source-notices.md"
       ]
     }
   ]

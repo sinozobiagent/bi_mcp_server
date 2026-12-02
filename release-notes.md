@@ -1,13 +1,18 @@
-# BI client v1.7.1
+# BI client v1.8.1
 
-正式发布，包含四个独立 Skill、四类 MCP 配置模板及安装说明。
-默认安装 bi-query、bi-report-templates、bi-ad-analysis 和 bi-error-diagnostics。
+正式发布，包含六个独立 Skill、四类 MCP 配置模板及安装说明。
+默认配套安装 bi-query、bi-report-templates、bi-ad-analysis、bi-product-analysis、bi-media-buyer-analysis 和 bi-error-diagnostics。
 使用必要的工具、参数和指标协议；不分发服务端实现或真实业务样例。
 
 查询时先明确项目，再读取自定义标签键、用户标签或商品 ID 候选；切换项目后重新验证继承条件。
 动态标签维度按当前契约选择；商品与指标冲突时拒绝查询，不删除筛选。
 
-本版延续四个 Skill 按意图加载、账号分组及有效参数防重规则。
+本版增加面向产品与投手的独立入口，原广告诊断入口保持兼容；正文按意图加载，共享BI指标口径。
+服务增加鉴权Skill元数据、单正文与单参考资源；资源存在不等于客户端已安装或已读取。
+保持48个工具及已有权限、分页、并发和有效参数防重边界。
+
+当前为候选交付。真实诊断效果以本次历史BI数据及独立复核证据为准，缺少样本或四客户端实际轨迹的部分标为待验证；
+静态检查、模拟对话或历史复核不证明未来投放收益提升。不自动推送、发布或部署生产。
 
 不同查询可以并发；同用户、同接口、同最终有效参数的执行中查询会防重。
 收到 `DUPLICATE_QUERY` 等待原查询结束；状态不确定时停止自动重试并由运维核实。
@@ -18,8 +23,8 @@
 服务地址由管理员私下提供，个人凭据只在客户端本地设置。
 Windows Codex App 手动安装无需 Codex CLI、Git 或 Node.js，见 README。
 
-下载安装：从本 Release 下载客户端TAR、四个Skill ZIP与SHA256SUMS，校验后安装。
-从 Git 安装时使用固定 `v1.7.1` Tag，仓库为 `sinozobiagent/bi_mcp_server`。
+下载安装：从本 Release 下载客户端TAR、六个Skill ZIP与SHA256SUMS，校验后安装。
+从 Git 安装时使用固定 `v1.8.1` Tag，仓库为 `sinozobiagent/bi_mcp_server`。
 
 CI 仅验证公开发行文件、安全规则及归档构建，不访问业务服务。
 内部业务测试与源码审查在内部环境执行，不上传原始验收记录。

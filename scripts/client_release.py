@@ -123,6 +123,43 @@ def skill_paths(registry):
     return tuple(".agents/skills/" + s["name"] + "/" + f for s in registry["skills"] for f in s["files"])
 
 
+LEGACY_1_7_SKILL_REGISTRY = validate_skill_registry(
+    {
+        "schemaVersion": 1,
+        "defaultSkill": "bi-query",
+        "skills": [
+            {
+                "name": "bi-query",
+                "dependencies": [],
+                "files": [
+                    "SKILL.md",
+                    "references/business-dimensions.md",
+                    "references/cohort-metrics.md",
+                    "references/interfaces.md",
+                    "references/project-dimensions.md",
+                    "references/report-authorization.md",
+                ],
+            },
+            {
+                "name": "bi-report-templates",
+                "dependencies": ["bi-query"],
+                "files": ["SKILL.md", "references/report-templates.md"],
+            },
+            {
+                "name": "bi-ad-analysis",
+                "dependencies": ["bi-query"],
+                "files": ["SKILL.md", "references/ad-performance-analysis.md"],
+            },
+            {"name": "bi-error-diagnostics", "dependencies": ["bi-query"], "files": ["SKILL.md"]},
+        ],
+    }
+)
+
+
+def skill_registry_for_version(version):
+    return LEGACY_1_7_SKILL_REGISTRY if tuple(map(int, version.split("."))) < (1, 8, 0) else SKILL_REGISTRY
+
+
 SKILL_REGISTRY = validate_skill_registry(
     json.loads((Path(__file__).resolve().parents[1] / REGISTRY_PATH).read_bytes())
 )
@@ -132,6 +169,13 @@ CLIENT_FILES = (
     *(n for n in LEGACY_CLIENT_FILES if not n.startswith(SKILL)),
     "docs/skill-composition.md",
 )
+LEGACY_1_7_CLIENT_FILES = (
+    *skill_paths(LEGACY_1_7_SKILL_REGISTRY),
+    REGISTRY_PATH,
+    *(n for n in LEGACY_CLIENT_FILES if not n.startswith(SKILL)),
+    "docs/skill-composition.md",
+)
+
 TREE_FILES = set(CLIENT_FILES) | set(SUPPORT_FILES) | {"release-input.json"}
 
 
@@ -201,6 +245,30 @@ def scan_text(name, data):
         )
         if url.username or url.password or url.query or (url.fragment and not fixed_tag):
             fail("URL_CREDENTIAL")
+        licence_notice = name in {
+            path
+            for path in skill_paths(SKILL_REGISTRY)
+            if path.endswith("/references/open-source-notices.md")
+        }
+        source_files = {
+            "/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/LICENSE",
+            "/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-data-analytics/skills/cohort-analysis/SKILL.md",
+            "/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/metrics-dashboard/SKILL.md",
+            "/rampstackco/claude-skills/blob/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/LICENSE",
+            "/rampstackco/claude-skills/blob/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/ads-performance-analytics/SKILL.md",
+            "/anthropics/knowledge-work-plugins/blob/7c79abd1e3d642ae1c56c128d65c9e818d121c33/product-management/LICENSE",
+            "/anthropics/knowledge-work-plugins/blob/7c79abd1e3d642ae1c56c128d65c9e818d121c33/marketing/LICENSE",
+            "/anthropics/knowledge-work-plugins/blob/7c79abd1e3d642ae1c56c128d65c9e818d121c33/product-management/skills/metrics-review/SKILL.md",
+            "/anthropics/knowledge-work-plugins/blob/7c79abd1e3d642ae1c56c128d65c9e818d121c33/marketing/skills/performance-report/SKILL.md",
+        }
+        if licence_notice and (
+            (url.hostname == "github.com" and url.path in source_files)
+            or (
+                url.hostname in {"www.apache.org", "apache.org"}
+                and url.path in {"/licenses/", "/licenses/LICENSE-2.0"}
+            )
+        ):
+            continue
         if url.hostname not in {
             "mcp.example.com",
             "github.com",
@@ -239,6 +307,8 @@ def validate_payload(files, metadata, *, expected_files=None):
             expected_files = LEGACY_1_3_CLIENT_FILES
         elif re.fullmatch(r"\d+\.\d+\.\d+", version) and tuple(map(int, version.split("."))) < (1, 7, 0):
             expected_files = LEGACY_CLIENT_FILES
+        elif re.fullmatch(r"\d+\.\d+\.\d+", version) and tuple(map(int, version.split("."))) < (1, 8, 0):
+            expected_files = LEGACY_1_7_CLIENT_FILES
         else:
             expected_files = CLIENT_FILES
     allowed = {"sourceCommit", "serverVersion", "expectedToolCount", "audience", "policyVersion", "files"}
@@ -312,7 +382,11 @@ def validate_tree(root):
             if "release-input.json" not in names:
                 fail("HISTORY_ALLOWLIST")
             old_metadata = json.loads(git(root, "show", commit + ":release-input.json"))
-            historical_clients = CLIENT_FILES
+            historical_clients = (
+                LEGACY_1_7_CLIENT_FILES
+                if tuple(map(int, old_metadata["serverVersion"].split("."))) < (1, 8, 0)
+                else CLIENT_FILES
+            )
             if tuple(map(int, old_metadata["serverVersion"].split("."))) < (1, 7, 0):
                 historical_clients = LEGACY_CLIENT_FILES
             legacy_tree = set(LEGACY_1_1_CLIENT_FILES) | set(SUPPORT_FILES) | {"release-input.json"}
@@ -434,8 +508,11 @@ def build(files, metadata, distribution_commit, tag, output):
         digest(data) + "  " + name + "\n" for name, data in artifacts.items()
     ).encode()
     # Scan every uncompressed member, including manifests; metadata is generated with fixed ownership/time.
-    for name, data in [*client.items(), *(item for skill in skills.values() for item in skill.items())]:
+    for name, data in client.items():
         scan_text(name, data)
+    for skill_name, skill in skills.items():
+        for name, data in skill.items():
+            scan_text(".agents/skills/" + skill_name + "/" + name, data)
     target.mkdir(parents=True)
     for name, data in artifacts.items():
         (target / name).write_bytes(data)
