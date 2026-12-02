@@ -15,6 +15,8 @@
 
 `showColChecked` 使用选择值，不能用组标题猜字段。`_d000` 是“全部”，返回字段去掉这一后缀；`_d0` 是 Day0。自然日与 `_24h_` 分别选择；卸载小时列使用 `_h1` 等，不能拼成 `_dh1`。只选契约列出的组合，不把所有日期和类型任意组合。
 
+例如 `trial_ratio`／`trialRatio` 是试用率组标题，不能放入 `showColChecked`；周试用率全部周期选择 `weekly_trial_ratio_d000`，月试用率选择 `monthly_trial_ratio_d000`。组标题返回 `INVALID_ARGUMENT` 时按契约及用户意图补全选择，不解释为用户没有试用率权限，也不擅自删掉试用率。具体类型／周期返回 `FIELD_NOT_ALLOWED` 才表示该选择未通过当前权限校验。
+
 | 选择值 | 返回路径 | 含义 |
 |---|---|---|
 | `screen_impressions_d000` | `screenImpressions` | IAA 全屏广告全部展示次数 |
