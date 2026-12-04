@@ -26,7 +26,7 @@ Skill 目录定位同级 `<skill-name>/SKILL.md`。不要写死安装根目录�
 已加载或退回已删除的内嵌流程。包的 `release.json` 核对 sourceCommit／serverVersion；
 源码安装使用固定提交记录；无法核对时明确说明版本未验证。
 
-IAA 同期表涉及小时／周／月／日（小时口径）或 H-N 截止时，按需读取 [同期指标与日期口径](references/cohort-metrics.md)，核对 dateDimension 与截止适用条件。
+项目总表或 IAA 同期表涉及小时／周／月／日（小时口径）或 H-N 截止时，按需读取 [同期指标与日期口径](references/cohort-metrics.md)，核对报表各自支持的 dateDimension 与截止适用条件。
 
 涉及产品或投放诊断的公式、分母、日龄/续订期次或百分比时，按需读取 [共享指标口径](references/metric-semantics.md)，按工具及返回路径核对，不能用通用公式覆盖BI原值。
 

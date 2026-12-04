@@ -52,7 +52,17 @@ IAA 同期 `roiD*`、`retentionRateD*`、`uninstallUsersRate*` 的原始比值�
 
 IAP 的 `day7Roi`、`cohortWeeklyUnsubscribeRatioD0` 不支持非空数值筛选；MCP 对这两个非空条件返回 `FILTER_NOT_SUPPORTED` 并拒绝查询。不能删除用户条件、改为全部或在当前页自行过滤后宣称全量筛选已完成。可以按用户明确要求查询对应展示列；展示选择与数值筛选分别处理。其他比值筛选的阈值须核对原始单位，不能从返回百分数推定。
 
-IAA `cohortMetricFilters` 仅接受契约白名单中的展示次数/人均展示次数/ECPM 及已登记操作符，不能把留存率等任意指标放入该筛选字典。ROI 趋势的展示指标不自动具有同名筛选参数。
+IAA 同期表的 `cohortMetricFilters` 仅接受契约白名单中的展示次数/人均展示次数/ECPM 及已登记操作符，不能把留存率等任意指标放入该筛选字典。项目总表上游未实现此筛选，非空条件返回 `FILTER_NOT_SUPPORTED`，不得删除条件后重查。ROI 趋势的展示指标不自动具有同名筛选参数。
+
+广告格式的 D1～D60 和 24H 动态指标属于 IAA 同期表。项目总表仅保留实际返回的广告格式 D0 字段，以及自身已登记的留存、卸载、LTV、ROI 周期；不能因共享请求 DTO 而将同期表的完整周期组合用于项目总表。旧模板包含已撤回的指标时须明确更新，不静默删除。
+
+IAA 同期表展示率选择 `impression_rate`，读取 `rows[].impressionsRatio` 或原始 `sum.impressionsRatio`，原始比值为展示次数÷匹配次数。同报表必须具有 `impression_rate` 字段权限；返回模型声明或其它报表的展示率权限不能代替。无字段权限时停止，不能以缺行或 null 解释为零。
+
+## 项目总表：小时利润
+
+`bi_synthesize_report_list_new` 的 `dateDimension` 支持 `hour/day/week/month`；小时选择 `daily_profit`，读取 `dailyProfit`（USD）。`hour` 转为上游 `whetherHour=true` 并省略原生 `dateDimension`，日期维度 `day` 返回包含小时的时间键。日、周、月关闭小时开关；项目总表不支持同期表的 `day_hour` 或 H-N 截止。
+
+直接查询与模板日期覆盖使用相同规则。小时与国家分组或筛选冲突时整次拒绝，不能删除国家条件。小时利润比较使用已结束的完整小时；连续两小时展示率为零的判断也须分别存在对应项目、变现渠道、小时的有效行，缺行和 null 均不作为零。
 
 保留 `null`、缺失字段和零的区别。未成熟、零分母、字段裁剪或无样本不自行解释成零；只在有有效契约和实际证据时说明原因。回答同时列出查询日期范围和同期群周期。
 
