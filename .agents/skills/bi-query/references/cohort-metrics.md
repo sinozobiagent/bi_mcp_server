@@ -74,6 +74,8 @@ IAP ROI 的周期按类型分别限定：`roi` 为 D0/3/7/10/14/17；`weekly_roi
 
 ## IAA 同期表：日期粒度与 H-N（1.4.1 起）
 
+仅此表限制单次查询跨度：小时和日（小时口径）7天，日60天，周8周（按56天，模板按实际展开的周范围），月12个自然月。含首尾，历史区间也可查。超限时请用户缩短范围，不自行截断、拆单或改粒度。
+
 `bi_synchronism_report_list_new` 用 `dateDimension` 选择 `hour`（小时）、`day`、`week`、`month`、`day_hour`（按日汇总的小时口径）。`hour` 由 MCP 转为上游小时开关，不等于 `day_hour`；不将两者混用。普通查询不提供时按日。
 
 仅 `day` 和 `day_hour` 可选 `dataCutoffHours` 整数 1～23；H-3 为 3。范围须包含数据时区当天，N 不能超过当地当前小时；默认 Asia/Shanghai。实时省略参数，普通查询 null 也表示实时；模板用 `clearFields=["dataCutoffHours"]` 清除。不要传 0、字符串数字或空字符串。

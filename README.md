@@ -3,7 +3,7 @@
 本仓库仅分发客户端配置、完整 Skill 和安装包，不包含服务端源码、真实业务数据或个人凭据。
 服务地址由管理员通过内部渠道提供，示例 `https://mcp.example.com/mcp` 必须在本地替换。
 
-1.8.3 默认安装六个独立Skill：`bi-query`（BI默认入口）、`bi-report-templates`、`bi-ad-analysis`、`bi-product-analysis`、`bi-media-buyer-analysis`、`bi-error-diagnostics`。正文按意图加载，不预读所有模块。每个目录及ZIP单独隔离，安装与依赖见[组合指南](docs/skill-composition.md)。
+1.8.4 默认安装六个独立Skill：`bi-query`（BI默认入口）、`bi-report-templates`、`bi-ad-analysis`、`bi-product-analysis`、`bi-media-buyer-analysis`、`bi-error-diagnostics`。正文按意图加载，不预读所有模块。每个目录及ZIP单独隔离，安装与依赖见[组合指南](docs/skill-composition.md)。
 
 ## 下载与校验
 
@@ -12,7 +12,7 @@
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$version = 'v1.8.3'
+$version = 'v1.8.4'
 $dir = Join-Path $env:USERPROFILE "Downloads\bi-agent-$version"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 Set-Location $dir
@@ -65,7 +65,7 @@ WSL 或远程执行环境需要在实际执行 Agent 的环境安装和配置，
 已安装 Git 和 Node.js ≥22.20 的用户，可在项目目录执行：
 
 ```bash
-npx --yes skills@1.9.0 add 'https://github.com/sinozobiagent/bi_mcp_server.git#v1.8.3' --skill bi-query --skill bi-report-templates --skill bi-ad-analysis --skill bi-product-analysis --skill bi-media-buyer-analysis --skill bi-error-diagnostics --agent codex --copy
+npx --yes skills@1.9.0 add 'https://github.com/sinozobiagent/bi_mcp_server.git#v1.8.4' --skill bi-query --skill bi-report-templates --skill bi-ad-analysis --skill bi-product-analysis --skill bi-media-buyer-analysis --skill bi-error-diagnostics --agent codex --copy
 ```
 
 Claude Code 改用 `--agent claude-code`。无需 Node.js 的用户直接安装 ZIP。

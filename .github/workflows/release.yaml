@@ -8,12 +8,12 @@ on:
       tag:
         description: Existing immutable release tag
         required: true
-        default: v1.8.3
+        default: v1.8.4
         type: string
 permissions:
   contents: read
 env:
-  RELEASE_TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || 'v1.8.3' }}
+  RELEASE_TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || 'v1.8.4' }}
 concurrency:
   group: client-${{ github.ref }}
   cancel-in-progress: false
